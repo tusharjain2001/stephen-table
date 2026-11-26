@@ -11,7 +11,10 @@ import { useLocation } from 'react-router-dom';
  * pages land on the right section rather than the top of the page.
  */
 function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  // `key` is new on every navigation, so clicking a link to the URL you are
+  // already on (e.g. the footer's "Volunteer" while on Get Involved, after
+  // scrolling down to the footer) still scrolls to its section.
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
     if (hash) {
@@ -23,7 +26,7 @@ function ScrollToTop() {
     }
 
     window.scrollTo(0, 0);
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   return null;
 }
